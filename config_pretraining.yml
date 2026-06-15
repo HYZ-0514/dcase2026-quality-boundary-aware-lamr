@@ -1,6 +1,6 @@
 # Optional Clotho-Moment pre-training config for full from-scratch reproduction.
 # Run this first if you want to reproduce the two-stage training pipeline, then
-# fine-tune on CASTELLA with config_castella_boundary_hardneg_short.yml.
+# fine-tune on CASTELLA with config.yml.
 
 # base config
 seed: 2023
