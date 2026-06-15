@@ -1,7 +1,8 @@
-# DCASE 2026 Task 6 Final System
+# Quality- and Boundary-Aware Cross-Modal Refinement for Long-Audio Moment Retrieval
 
 This repository contains the code, configuration files, and final outputs for
-our DCASE 2026 Task 6 audio moment retrieval system.
+our DCASE 2026 Task 6 system, **Quality- and Boundary-Aware Cross-Modal
+Refinement for Long-Audio Moment Retrieval**.
 
 The system is based on the official QD-DETR baseline for DCASE 2026 Task 6, with
 boundary hard negative proposal learning, quality-aware ranking, and short
