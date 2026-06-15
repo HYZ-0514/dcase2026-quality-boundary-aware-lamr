@@ -1,6 +1,6 @@
-# Evaluation config for the all-window saliency model with conservative short-window proposals.
-# Use this with results_allwin_saliency/best_checkpoint.pth. It only changes inference
-# post-processing and writes outputs to a separate directory.
+# Final CASTELLA fine-tuning/evaluation config for results_boundary_hardneg_shortprop_v8.
+# For full from-scratch reproduction, first run config_pretraining.yml on
+# Clotho-Moment, then fine-tune this config with --resume results_pretraining/best_checkpoint.pth.
 
 # base config
 seed: 2023
