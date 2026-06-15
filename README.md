@@ -91,6 +91,10 @@ a_sub_feat_dir:
 t_sub_feat_dir:
 ```
 
+For example, replace `/your/path/to/CASTELLA_CLAP_features` and
+`/your/path/to/Clotho-Moment_CLAP_features` with the directories where you
+downloaded the feature files.
+
 ## Training
 
 There are three common reproduction modes.

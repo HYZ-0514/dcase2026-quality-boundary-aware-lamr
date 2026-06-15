@@ -91,10 +91,10 @@ max_a_l: 300
 
 # feature-specific config
 ctx_mode: audio_tef
-a_feat_dir: /home/dcase_task6/liuanda/clotho-moment_v2/feature/clap
-t_feat_dir: /home/dcase_task6/liuanda/clotho-moment_v2/feature/clap_text
-a_sub_feat_dir: /home/dcase_task6/houyingzhao/dcase2026_task6_baseline/private/feature/clap
-t_sub_feat_dir: /home/dcase_task6/houyingzhao/dcase2026_task6_baseline/private/feature/clap_text
+a_feat_dir: /your/path/to/Clotho-Moment_CLAP_features/clap
+t_feat_dir: /your/path/to/Clotho-Moment_CLAP_features/clap_text
+a_sub_feat_dir: /your/path/to/private/feature/clap
+t_sub_feat_dir: /your/path/to/private/feature/clap_text
 a_feat_type: clap
 t_feat_type: clap
 a_feat_dim: 768
