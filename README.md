@@ -16,17 +16,37 @@ proposal post-processing.
 ├── data/                   # released JSONL metadata files
 ├── private/                # placeholder for private submission metadata
 ├── config.yml              # final CASTELLA fine-tuning/evaluation config
+├── config_evaluation.yml   # official evaluation/private submission template
 ├── config_pretraining.yml  # optional Clotho-Moment pre-training config
 ├── requirements.txt
-└── results/                # final checkpoints, predictions, metrics, and logs
+└── results/                # final checkpoints, predictions, and metrics
 ```
 
 The final result files are stored in `results/`. The final checkpoint is
 `results/best_checkpoint.pth`.
 
+## Git LFS Checkpoints
+
+The checkpoint files are larger than GitHub's regular 100 MB file limit, so
+they are tracked with Git LFS:
+
+```text
+results/best_checkpoint.pth
+results/latest_checkpoint.pth
+```
+
+After cloning the repository, install Git LFS and download the checkpoint files:
+
+```bash
+git lfs install
+git lfs pull
+ls -lh results/*.pth
+```
+
 ## Final Results
 
-Final submission metrics from `results/submission_metrics.json`:
+Final CASTELLA development-testing metrics from
+`results/submission_metrics.json`:
 
 | Metric | Score |
 | --- | ---: |
@@ -45,6 +65,29 @@ Best validation metrics from `results/best_castella_val_preds_metrics.json`:
 | MR-full-mAP | 23.49 |
 | MR-full-mAP@0.5 | 38.00 |
 | MR-full-mAP@0.75 | 23.39 |
+
+## Output Files
+
+The repository uses two different submission-style outputs:
+
+```text
+results/submission.jsonl
+results/submission_metrics.json
+```
+
+These files are for the CASTELLA development-testing split. They are used to
+reproduce the reported metrics above. The predicted windows include confidence
+scores in the form `[start, end, score]`.
+
+```text
+results_evaluation/private_submission.jsonl
+```
+
+This file is generated from the official evaluation/private metadata with
+`src/create_submission.py`. It is the file to submit for private evaluation.
+Because the official evaluation set has no public ground-truth labels, no local
+metrics are produced for this file. Its predicted windows are written as
+`[start, end]`.
 
 ## Step 1: Install Dependencies
 
@@ -76,17 +119,25 @@ Download the CLAP feature files from the official dataset releases:
 - Clotho-Moment CLAP features: <https://huggingface.co/datasets/lighthouse-emnlp2024/Clotho-Moment_CLAP_features>
 
 After downloading the features, edit `config.yml` and `config_pretraining.yml`.
-Replace the placeholder paths with your local feature directories:
+Replace the placeholder paths with your local feature directories. For the
+final CASTELLA configuration, the main feature paths are:
 
 ```yaml
 a_feat_dir: /your/path/to/CASTELLA_CLAP_features/clap
 t_feat_dir: /your/path/to/CASTELLA_CLAP_features/clap_text
-a_sub_feat_dir: /your/path/to/private/feature/clap
-t_sub_feat_dir: /your/path/to/private/feature/clap_text
 ```
 
 For pre-training, use the corresponding Clotho-Moment feature paths in
 `config_pretraining.yml`.
+
+For official evaluation/private submission generation, edit
+`config_evaluation.yml`:
+
+```yaml
+submission_path: /your/path/to/evaluation/dcase2026_evaluation.jsonl
+a_sub_feat_dir: /your/path/to/evaluation/features/clap
+t_sub_feat_dir: /your/path/to/evaluation/features/clap_text
+```
 
 ## Option A: Directly Check the Final Results
 
@@ -100,8 +151,6 @@ results/submission.jsonl
 results/submission_metrics.json
 results/best_castella_val_preds.jsonl
 results/best_castella_val_preds_metrics.json
-results/train.log
-results/val.log
 ```
 
 The final checkpoint files are:
@@ -111,18 +160,10 @@ results/best_checkpoint.pth
 results/latest_checkpoint.pth
 ```
 
-Because the checkpoint files are larger than GitHub's regular 100 MB file
-limit, they are tracked with Git LFS. After cloning the repository, run:
-
-```bash
-git lfs pull
-ls -lh results/*.pth
-```
-
 ## Option B: Re-run Evaluation with the Provided Checkpoint
 
-Use this path if you want to verify the validation result from the included
-checkpoint.
+Use this path if you want to regenerate the CASTELLA development-testing result
+and metrics from the included checkpoint.
 
 ```bash
 python src/evaluate.py \
@@ -130,17 +171,42 @@ python src/evaluate.py \
   --model_path results/best_checkpoint.pth
 ```
 
-To generate the submission file again:
+The generated files are written to `results/`:
+
+```text
+results/submission.jsonl
+results/submission_metrics.json
+```
+
+## Option C: Generate the Official Evaluation Submission
+
+Use `config_evaluation.yml` for official evaluation/private submission data.
+Before running, set `submission_path`, `a_sub_feat_dir`, and `t_sub_feat_dir` to
+your local evaluation metadata and feature directories.
 
 ```bash
 python src/create_submission.py \
-  --config config.yml \
+  --config config_evaluation.yml \
   --model_path results/best_checkpoint.pth
 ```
 
-The generated files are written to `results/`.
+The generated file is written to:
 
-## Option C: Reproduce Training from Scratch
+```text
+results_evaluation/private_submission.jsonl
+```
+
+On the local server environment used for this project, the same command can be
+run with the `baseline-h` environment:
+
+```bash
+conda activate baseline-h
+CUDA_VISIBLE_DEVICES=1 python -u src/create_submission.py \
+  --config config_evaluation.yml \
+  --model_path results/best_checkpoint.pth
+```
+
+## Option D: Reproduce Training from Scratch
 
 For full reproduction, first pre-train on Clotho-Moment:
 
@@ -179,6 +245,7 @@ python src/train.py \
 ## Final Configuration Notes
 
 The final CASTELLA configuration is `config.yml`.
+The official evaluation/private submission template is `config_evaluation.yml`.
 
 Important settings:
 
@@ -193,21 +260,6 @@ postprocess_short_proposal_lengths: [1, 2, 3]
 postprocess_short_proposal_topk: 2
 postprocess_nms_iou: 0.85
 results_dir: results
-```
-
-## Git LFS
-
-Install Git LFS before cloning or pushing this repository with checkpoints:
-
-```bash
-git lfs install
-```
-
-The checkpoint files tracked by Git LFS are:
-
-```text
-results/best_checkpoint.pth
-results/latest_checkpoint.pth
 ```
 
 ## Acknowledgements
