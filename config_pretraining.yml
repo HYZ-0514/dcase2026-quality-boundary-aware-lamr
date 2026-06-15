@@ -1,4 +1,4 @@
-# Optional Clotho-Moment pre-training config for full from-scratch reproduction.
+# Optional Clotho-Moment-Long pre-training config for full from-scratch reproduction.
 # Run this first if you want to reproduce the two-stage training pipeline, then
 # fine-tune on CASTELLA with config.yml.
 
@@ -78,7 +78,7 @@ model_ema: false
 ema_decay: 0.9
 results_dir: results_pretraining
 
-# Clotho-Moment-specific config
+# Clotho-Moment-Long-specific config
 dset_name: clotho-moment
 clip_length: 1
 train_path: data/clotho_moment_train_release.jsonl
@@ -91,8 +91,8 @@ max_a_l: 300
 
 # feature-specific config
 ctx_mode: audio_tef
-a_feat_dir: /your/path/to/Clotho-Moment_CLAP_features/clap
-t_feat_dir: /your/path/to/Clotho-Moment_CLAP_features/clap_text
+a_feat_dir: /your/path/to/Clotho-Moment-Long_CLAP_features/clap
+t_feat_dir: /your/path/to/Clotho-Moment-Long_CLAP_features/clap_text
 a_sub_feat_dir: /your/path/to/private/feature/clap
 t_sub_feat_dir: /your/path/to/private/feature/clap_text
 a_feat_type: clap

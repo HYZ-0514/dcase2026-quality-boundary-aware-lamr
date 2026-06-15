@@ -17,7 +17,7 @@ proposal post-processing.
 ├── private/                # placeholder for private submission metadata
 ├── config.yml              # final CASTELLA fine-tuning/evaluation config
 ├── config_evaluation.yml   # official evaluation/private submission template
-├── config_pretraining.yml  # optional Clotho-Moment pre-training config
+├── config_pretraining.yml  # optional Clotho-Moment-Long pre-training config
 ├── requirements.txt
 └── results/                # final checkpoints, predictions, and metrics
 ```
@@ -109,14 +109,17 @@ pip install -r requirements.txt
 
 ## Step 2: Prepare Data and Features
 
-The JSONL metadata files are already included under `data/`.
+The JSONL metadata files used by the configs are already included under
+`data/`. The enhanced long-context pre-training dataset is released as
+Clotho-Moment-Long:
 
-Download the CLAP feature files from the official dataset releases:
+- Clotho-Moment-Long dataset: <https://huggingface.co/datasets/Corustella/clotho-moment-long>
+
+Download the CASTELLA metadata and CLAP feature files from the official dataset
+releases:
 
 - CASTELLA dataset: <https://zenodo.org/records/17412176>
-- Clotho-Moment dataset: <https://zenodo.org/records/17129257>
 - CASTELLA CLAP features: <https://huggingface.co/datasets/lighthouse-emnlp2024/CASTELLA_CLAP_features>
-- Clotho-Moment CLAP features: <https://huggingface.co/datasets/lighthouse-emnlp2024/Clotho-Moment_CLAP_features>
 
 After downloading the features, edit `config.yml` and `config_pretraining.yml`.
 Replace the placeholder paths with your local feature directories. For the
@@ -127,8 +130,13 @@ a_feat_dir: /your/path/to/CASTELLA_CLAP_features/clap
 t_feat_dir: /your/path/to/CASTELLA_CLAP_features/clap_text
 ```
 
-For pre-training, use the corresponding Clotho-Moment feature paths in
-`config_pretraining.yml`.
+For pre-training, use Clotho-Moment-Long and set the corresponding locally
+extracted MS-CLAP feature paths in `config_pretraining.yml`:
+
+```yaml
+a_feat_dir: /your/path/to/Clotho-Moment-Long_CLAP_features/clap
+t_feat_dir: /your/path/to/Clotho-Moment-Long_CLAP_features/clap_text
+```
 
 For official evaluation/private submission generation, edit
 `config_evaluation.yml`:
@@ -198,7 +206,7 @@ results_evaluation/private_submission.jsonl
 
 ## Option D: Reproduce Training from Scratch
 
-For full reproduction, first pre-train on Clotho-Moment:
+For full reproduction, first pre-train on Clotho-Moment-Long:
 
 ```bash
 python src/train.py --config config_pretraining.yml

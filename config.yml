@@ -1,6 +1,6 @@
 # Final CASTELLA fine-tuning/evaluation config.
 # For full from-scratch reproduction, first run config_pretraining.yml on
-# Clotho-Moment, then fine-tune this config with --resume results_pretraining/best_checkpoint.pth.
+# Clotho-Moment-Long, then fine-tune this config with --resume results_pretraining/best_checkpoint.pth.
 
 # base config
 seed: 2023
