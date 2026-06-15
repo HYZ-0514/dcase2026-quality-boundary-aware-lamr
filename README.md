@@ -196,16 +196,6 @@ The generated file is written to:
 results_evaluation/private_submission.jsonl
 ```
 
-On the local server environment used for this project, the same command can be
-run with the `baseline-h` environment:
-
-```bash
-conda activate baseline-h
-CUDA_VISIBLE_DEVICES=1 python -u src/create_submission.py \
-  --config config_evaluation.yml \
-  --model_path results/best_checkpoint.pth
-```
-
 ## Option D: Reproduce Training from Scratch
 
 For full reproduction, first pre-train on Clotho-Moment:
