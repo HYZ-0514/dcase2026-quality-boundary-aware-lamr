@@ -14,9 +14,7 @@ short proposal post-processing.
 ├── src/                                      # training, evaluation, model, and submission code
 ├── data/                                     # released JSONL metadata files
 ├── private/                                  # placeholder for private submission metadata
-├── config.yml                               # baseline CASTELLA config
-├── config_pretraining.yml                   # Clotho-Moment pre-training config
-├── config_castella_boundary_hardneg_short.yml
+├── config_castella_boundary_hardneg_short.yml # final experiment config
 ├── requirements.txt
 └── results_boundary_hardneg_shortprop_v8/    # final experiment outputs
 ```
